@@ -511,23 +511,23 @@ export default function Home() {
   const modelOptions = React.useMemo(
     () => [
       // OpenAI models (2025)
-      "o3",
+      // "o3",
       "o4-mini",
       "gpt-5",
-      "gpt-5-mini",
-      "gpt-5-nano",
-      "GPT-4.1",
-      "GPT-4.1 Mini",
+      // "gpt-5-mini",
+      // "gpt-5-nano",
+      // "GPT-4.1",
+      // "GPT-4.1 Mini",
       // Anthropic models (2025)
-      "Claude 4 Opus",
-      "Claude 4 Sonnet", 
-      "Claude 3.5 Sonnet",
-      "Claude 3.5 Haiku",
+      // "Claude 4 Opus",
+      // "Claude 4 Sonnet", 
+      // "Claude 3.5 Sonnet",
+      // "Claude 3.5 Haiku",
       // Google models (2025)
       "Gemini 2.5 Pro",
       "Gemini 2.5 Flash",
-      "Gemini 2.0 Flash",
-      "Gemini 2.0 Flash Thinking",
+      // "Gemini 2.0 Flash",
+      // "Gemini 2.0 Flash Thinking",
       // Groq models (2025)
       "DeepSeek R1 Llama 70B",
       "Llama 3.3 70B",

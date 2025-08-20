@@ -4,11 +4,12 @@ export const maxDuration = 30;
 
 import { streamText } from "ai";
 import { openai } from "@ai-sdk/openai";
-import { anthropic } from "@ai-sdk/anthropic";
+// Removed: import { anthropic } from "@ai-sdk/anthropic";
 import { google } from "@ai-sdk/google";
 import { groq } from "@ai-sdk/groq";
 import { Composio } from "@composio/core";
 import { VercelProvider } from "@composio/vercel";
+import { azure } from '@ai-sdk/azure';
 
 type Role = "user" | "assistant" | "system";
 
@@ -66,7 +67,7 @@ function streamFromString(text: string, delayMs = 10): ReadableStream<Uint8Array
 function resolveModel(selected?: string) {
   const name = (selected ?? "").trim();
 
-  // OpenAI models (latest 2025)
+  // Azure models (OpenAI on Azure, latest 2025)
   if (name === "o3" || name === "o4-mini" || name === "GPT-4.1" || name === "GPT-4.1 Mini" || name === "gpt-5" || name === "gpt-5-mini" || name === "gpt-5-nano") {
     let modelId: string;
     switch (name) {
@@ -94,29 +95,7 @@ function resolveModel(selected?: string) {
       default:
         modelId = "gpt-4o-mini";
     }
-    return openai(modelId);
-  }
-
-  // Anthropic models (latest 2025)
-  if (name === "Claude 4 Opus" || name === "Claude 4 Sonnet" || name === "Claude 3.5 Sonnet" || name === "Claude 3.5 Haiku") {
-    let modelId: string;
-    switch (name) {
-      case "Claude 4 Opus":
-        modelId = "claude-4-opus-latest";
-        break;
-      case "Claude 4 Sonnet":
-        modelId = "claude-4-sonnet-latest";
-        break;
-      case "Claude 3.5 Sonnet":
-        modelId = "claude-3-5-sonnet-20241022";
-        break;
-      case "Claude 3.5 Haiku":
-        modelId = "claude-3-5-haiku-20241022";
-        break;
-      default:
-        modelId = "claude-3-5-haiku-20241022";
-    }
-    return anthropic(modelId);
+    return azure(modelId);
   }
 
   // Google models (latest 2025)
@@ -157,8 +136,8 @@ function resolveModel(selected?: string) {
     return groq(modelId);
   }
 
-  // Fallback to OpenAI GPT-4.1 mini
-  return openai("gpt-4.1-mini");
+  // Fallback to Azure GPT-4.1 mini
+  return azure("gpt-4o");
 }
 
 export async function POST(req: Request) {
