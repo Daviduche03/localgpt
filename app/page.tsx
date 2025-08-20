@@ -7,6 +7,7 @@ import { Composer } from "./components/Composer";
 import { ToolsModalContent } from "./components/ToolsModal";
 import { useThreads, useModel } from "./hooks";
 import { ChatMessage, Thread, Category, ToolCall, ToolResult } from "./types";
+import { ContextModal } from "./components/ContextModal";
 import { IconPlus } from "./components/icons";
 
 export default function Home() {
@@ -27,6 +28,8 @@ export default function Home() {
   const [selectedCategory, setSelectedCategory] = React.useState<Category>("create");
   const [isToolsModalOpen, setIsToolsModalOpen] = React.useState(false);
   const [selectedTools, setSelectedTools] = React.useState<string[]>([]);
+  const [context, setContext] = React.useState("");
+  const [isContextModalOpen, setIsContextModalOpen] = React.useState(false);
 
   const modelOptions = React.useMemo(
     () => [
@@ -111,6 +114,7 @@ export default function Home() {
           attachments: attachments.map((f) => ({ name: f.name, size: f.size, type: f.type })),
           messages: [...targetMessages, userMsg],
           tools: selectedTools,
+          context: context,
         }),
       });
 
@@ -355,6 +359,7 @@ export default function Home() {
             fileInputRef={fileInputRef as React.RefObject<HTMLInputElement>} 
             setAttachments={setAttachments} 
             attachments={attachments} 
+            setIsContextModalOpen={setIsContextModalOpen}
           />
         </div>
       </div>
@@ -394,6 +399,16 @@ export default function Home() {
           </div>
         </div>
       )}
+
+      <ContextModal 
+        isOpen={isContextModalOpen}
+        onClose={() => setIsContextModalOpen(false)}
+        onSave={(newContext) => {
+          setContext(newContext);
+          setIsContextModalOpen(false);
+        }}
+        initialContext={context}
+      />
     </div>
   );
 }

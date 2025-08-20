@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { IconChevronDown, IconPaperclip, IconTools, IconArrowUp } from "./icons";
+import { IconChevronDown, IconPaperclip, IconTools, IconArrowUp, IconGlobe } from "./icons";
 
 export function Composer({ 
   input, 
@@ -21,7 +21,8 @@ export function Composer({
   selectedTools, 
   fileInputRef, 
   setAttachments, 
-  attachments 
+  attachments,
+  setIsContextModalOpen
 }: { 
   input: string; 
   setInput: (input: string) => void; 
@@ -41,6 +42,7 @@ export function Composer({
   fileInputRef: React.RefObject<HTMLInputElement>; 
   setAttachments: (files: File[]) => void; 
   attachments: File[]; 
+  setIsContextModalOpen: (isOpen: boolean) => void;
 }) {
   return (
     <section className="mx-auto mt-10 w-full max-w-3xl">
@@ -129,6 +131,13 @@ export function Composer({
               >
                 <span className="text-rose-500"><IconPaperclip /></span>
                 Attach
+              </button>
+              <button
+                onClick={() => setIsContextModalOpen(true)}
+                className="inline-flex items-center gap-1 rounded-full border border-rose-200/60 bg-white/70 px-2.5 py-1 font-medium hover:bg-white"
+              >
+                <span className="text-rose-500"><IconGlobe /></span>
+                Context
               </button>
             </div>
             {attachments.length > 0 && (

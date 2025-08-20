@@ -142,17 +142,22 @@ function resolveModel(selected?: string) {
 
 export async function POST(req: Request) {
   try {
-    const { messages, prompt: explicitPrompt, model: selectedModel, tools: selectedTools }: { 
+    const { messages, prompt: explicitPrompt, model: selectedModel, tools: selectedTools, context }: { 
       messages?: Message[]; 
       prompt?: string; 
       model?: string; 
       tools?: string[];
+      context?: string;
     } = await req.json();
     
     
     const msgs: Message[] = messages && messages.length > 0 
       ? messages 
       : [{ role: "user", content: explicitPrompt ?? "" }];
+
+    if (context) {
+      msgs.unshift({ role: "system", content: context });
+    }
     
     
     try {
